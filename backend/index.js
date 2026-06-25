@@ -1,3 +1,4 @@
+require("dotenv").config();
 const port = 4000;
 const express = require("express");
 const app = express();
@@ -8,12 +9,11 @@ const path = require("path");
 const cors = require("cors");
 
 
-
 app.use(cors());
 app.use(express.json());
 
 //Database Connection with MongoDB
-mongoose.connect("mongodb+srv://sonyjoshydev:Sony2122@cluster0.wj7ef8l.mongodb.net/e-commerce");
+mongoose.connect(process.env.MONGODB_URI);
 
 // Image Storage Engine 
 
